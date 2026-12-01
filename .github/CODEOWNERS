@@ -1,0 +1,13 @@
+# Code and design files need a review from the site's maintainer before they can be merged
+# (when "Require review from Code Owners" is on for main). Page text can be edited without one.
+# If the maintainer changes, replace @dyadmarketects with the new maintainer's GitHub username.
+/assets/js/       @dyadmarketects
+/assets/css/      @dyadmarketects
+/assets/data/     @dyadmarketects
+/assets/fonts/    @dyadmarketects
+/assets/video/    @dyadmarketects
+/.github/         @dyadmarketects
+/tools/           @dyadmarketects
+/CLAUDE.md        @dyadmarketects
+/MAINTAINING.md   @dyadmarketects
+/CNAME            @dyadmarketects
