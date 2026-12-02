@@ -1,0 +1,235 @@
+{
+ "files": {
+  ".github/workflows/indexnow.yml": "3eec54f3f6b64594253397f0d7ada15a5097cff0f5b08f04e80d8309818a080b",
+  ".github/workflows/site-check.yml": "60d27326bcf8435b1db52a0d1dd0c95f2fc380edfb0e94ec759ac37e80832fa1",
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "83294c464466bd134804d9caf303ce32.txt": "48e3ae606b7508b77263e35ccb32bfbd26b90fb281e0d11b777b75f223812949",
+  "CNAME": "f4f13990655e02319ff2e72009b94ad53a28694a5ea48c10dcf9c4ce13084c65",
+  "assets/css/method.css": "3613ba2e365b813bbab996fe56943f005199e4b3560165e916a7a259d4697f18",
+  "assets/css/pages.css": "ee7ac85399455cee2cf4ebc2b86871e04303e04498572bf228d7669b35fa7bb4",
+  "assets/css/style.css": "78dc6dab5e37a0740ba51784ff13646ab13333618936f6705b36ac3432ea972a",
+  "assets/data/lumanta-particles.bin": "f0bb258e3f105f5edd4042f6935376fac2f3c3cfbed4e3b242a6e79fdbc6cd49",
+  "assets/fonts/Poppins-OFL.txt": "9daf850196d5ea211f136bf5454476597b32761393565813eff1e0508bcdef26",
+  "assets/fonts/dazzle-unicase-bold.woff2": "2dbbbdfdb80718e37ef8e3653a0a90422965852f2ef9e3277aeb5398e60130be",
+  "assets/fonts/dazzle-unicase-light.woff2": "340f5f5cfe3e0b1d5a2aabbf346c83010091e9a66d6ed7b9cb97b5a2a83e7c86",
+  "assets/fonts/dazzle-unicase-medium.woff2": "f59d27efa8f9233176f399df672286493d9da2533dca77030b79434f3496b35b",
+  "assets/fonts/dazzle-unicase-thin.woff2": "5a313175ec03f7ce2fa74a7a201be92cabdc3ef5d69097434b304e18a2c75929",
+  "assets/fonts/poppins-300-italic.woff2": "9da442a7f46a06c7c43ebb5261c2427880696a04d7795cb00da811bdbc5cdd2a",
+  "assets/fonts/poppins-300.woff2": "f2c4a92ba68aeba49ffd5831c149562a9c7d6028f00cd7313acd50f04ccb58ea",
+  "assets/fonts/poppins-400.woff2": "208c4c2a411129f4bc17b8a77535dc5fa02f466b3b460a08a9c5257f31e6cdc9",
+  "assets/fonts/poppins-500.woff2": "efc2d0dc5585dd90a3227048e692577fe5600f2dd2639e889995b1904b1a030d",
+  "assets/fonts/poppins-600.woff2": "754003917328aab4ffb0013c7034499077d3b00ba762ab12611955ee578aefda",
+  "assets/fonts/poppins-700.woff2": "7528315f9930ae3ba59b850ae8459d8bc307423ed769895072e312bd85851c51",
+  "assets/js/cookies.js": "0a06fdbed5593ed16a53ed832e7a0a4be7e6af21c940cfbdf1bbc33eadfa8978",
+  "assets/js/forms.js": "560f7cadf0087e606d05ff3fb215808b78564d076332a332affa6c9cb37fd9da",
+  "assets/js/main.js": "7060b657c074dcc341a41292100d39e501ab19408e6758d4b5bbc15dafe1172f",
+  "assets/js/method.js": "5835b5b63ca3a10b01b2ae5fbf985f30968f0ca2eba13f404c5ef69212572a0e",
+  "assets/js/pages.js": "972ee72c83b1cf7b0c31fb900f7e394ec916b3efc329e90b0bac5241f25fbb41",
+  "assets/js/particles.js": "390adf0e9a5b606a58e7dbde8e0f7998902d946930d31b0053125c3e67a8a958",
+  "assets/js/vendor/ScrollTrigger.min.js": "ad33c2df9ada8a663c2147357828f980d0b7ca731ef33eb3c6e4f327c3b2cda5",
+  "assets/js/vendor/altcha.min.js": "9b3adad2fe13dea23b8baad5c878b1520ac3daa98da4afdd805b1ef933acd359",
+  "assets/js/vendor/gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
+  "assets/js/vendor/lenis.min.js": "b2958f142f832f0d5e547cdef77e6fadfce16bea60982fc8bbf50395a2439df8",
+  "assets/video/hero-1080.mp4": "1c74a42b51d16048998f7c2c6407d122421639540d7d6fd916506926b5765ded",
+  "assets/video/hero-720.mp4": "fbe79fcaaaef7165a9120ff746115e3371bd9a77d8f642e610bad7976f2af328",
+  "google26c41c8f333b9c16.html": "37f8b5d95373ba9e972b5ccc2d933b65a3e2f0fa908c4cf1a1756c14cfb41576",
+  "robots.txt": "d541edc21017b406f1fdc27d2087d624ce710ae624f28dd7ff8f083e4e3d9c37",
+  "tools/check_site.py": "c8fc09e9767b86579d4746a37cb902c78e93ecd289141308fa6a0986e5d948d5"
+ },
+ "pages": {
+  "404.html": {
+   "forms": [],
+   "ids": [
+    "burger",
+    "main",
+    "menu",
+    "nav",
+    "nf-h",
+    "nfCanvas",
+    "social"
+   ]
+  },
+  "catch.html": {
+   "forms": [
+    "joinForm"
+   ],
+   "ids": [
+    "burger",
+    "email",
+    "faq-h",
+    "join",
+    "joinForm",
+    "joinThanks",
+    "main",
+    "menu",
+    "nav",
+    "read",
+    "social"
+   ]
+  },
+  "donate.html": {
+   "forms": [],
+   "ids": []
+  },
+  "index.html": {
+   "forms": [
+    "joinForm"
+   ],
+   "ids": [
+    "about",
+    "app",
+    "appRings",
+    "burger",
+    "contact",
+    "email",
+    "for",
+    "founder",
+    "hero",
+    "heroMesh",
+    "heroVideo",
+    "joinForm",
+    "joinThanks",
+    "loader",
+    "loaderBar",
+    "loaderCanvas",
+    "loaderPct",
+    "main",
+    "menu",
+    "method",
+    "nav",
+    "phone",
+    "social",
+    "space",
+    "static",
+    "staticCanvas",
+    "swipe",
+    "top",
+    "what"
+   ]
+  },
+  "privacy.html": {
+   "forms": [],
+   "ids": [
+    "app",
+    "app-h",
+    "burger",
+    "changes",
+    "changes-h",
+    "children",
+    "children-h",
+    "choices",
+    "choices-h",
+    "collect",
+    "collect-h",
+    "contact",
+    "contact-h",
+    "cookies",
+    "keep",
+    "keep-h",
+    "main",
+    "menu",
+    "nav",
+    "safe",
+    "safe-h",
+    "share",
+    "share-h",
+    "social",
+    "use",
+    "use-h",
+    "who",
+    "who-h"
+   ]
+  },
+  "rise.html": {
+   "forms": [
+    "joinForm"
+   ],
+   "ids": [
+    "burger",
+    "email",
+    "faq-h",
+    "join",
+    "joinForm",
+    "joinThanks",
+    "main",
+    "menu",
+    "nav",
+    "read",
+    "social"
+   ]
+  },
+  "shift.html": {
+   "forms": [
+    "joinForm"
+   ],
+   "ids": [
+    "burger",
+    "email",
+    "faq-h",
+    "join",
+    "joinForm",
+    "joinThanks",
+    "main",
+    "menu",
+    "nav",
+    "read",
+    "social"
+   ]
+  },
+  "support.html": {
+   "forms": [
+    "msgForm"
+   ],
+   "ids": [
+    "burger",
+    "help-h",
+    "main",
+    "memail",
+    "menu",
+    "message",
+    "message-h",
+    "msg",
+    "msgForm",
+    "msgThanks",
+    "name",
+    "nav",
+    "social",
+    "topic"
+   ]
+  },
+  "terms.html": {
+   "forms": [],
+   "ids": [
+    "agreement",
+    "agreement-h",
+    "app",
+    "app-h",
+    "burger",
+    "changes",
+    "changes-h",
+    "contact",
+    "contact-h",
+    "guarantees",
+    "guarantees-h",
+    "liability",
+    "liability-h",
+    "links",
+    "links-h",
+    "list",
+    "list-h",
+    "main",
+    "menu",
+    "nav",
+    "ours",
+    "ours-h",
+    "respect",
+    "respect-h",
+    "social",
+    "what",
+    "what-h",
+    "who",
+    "who-h"
+   ]
+  }
+ }
+}

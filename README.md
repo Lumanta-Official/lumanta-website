@@ -1,8 +1,11 @@
-# Lumanta website redesign (mockup)
+# lumanta.co
 
-Interactive HTML mockup of the lumanta.co redesign, designed and built by **DYAD Marketects**.
+The website for **Lumanta**, a groundbreaking, intuitive thought-awareness app by McCord Creative Concepts, LLC.
+Designed and built by **DYAD Marketects**, who maintain it.
 
-**Live preview:** https://dyadmarketects.github.io/lumanta-website/
+**Live:** https://lumanta.co (GitHub Pages, from `main`)
+
+Before changing anything, read **`CLAUDE.md`** (editing rules, also used by Claude) and **`MAINTAINING.md`** (hosting, domain, forms, backups, deploys).
 
 ## What's on the page
 1. **Loader**: the Lumanta logomark assembles from 72,000 particles (from the Particlefy export, recolored with the real logo gradient), then the camera flies through the ring to reveal the site.
@@ -39,7 +42,6 @@ assets/fonts/               Dazzle Unicase (Thin/Light/Medium/Bold), Poppins
 
 Headers: Dazzle Unicase (Thin, Light, Medium), set in caps, licensed for web use. Body: Poppins (OFL).
 
-## Before launch
-- Body copy for the cards, app steps, FAQ and research section is placeholder writing for client review.
-- Live at https://lumanta.co (launched October 2026). Pages are indexable; 404.html stays noindex.
-- To use lumanta.co: Settings > Pages > Custom domain, then point the domain's DNS to GitHub Pages.
+## Status
+- Live at https://lumanta.co since October 2026. Pages are indexable; 404.html stays noindex.
+- The app is coming soon; store buttons say "Coming soon" until launch.

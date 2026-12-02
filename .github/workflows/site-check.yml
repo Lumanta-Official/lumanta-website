@@ -1,0 +1,23 @@
+# Runs tools/check_site.py on every pull request and every push to main.
+# Make it a required check (Settings > Branches > main) so nothing that breaks the site's structure,
+# forms, SEO basics or protected files can be merged. See CLAUDE.md and MAINTAINING.md.
+name: Site check
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the site
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 tools/check_site.py
