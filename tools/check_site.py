@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, "tools", "site-baseline.json")
 SITE = "https://lumanta.co"
 SKIP_PAGES = {"google26c41c8f333b9c16.html"}
+VERIFY_FILE = re.compile(r"^google[0-9a-f]{16}\.html$")   # Google Search Console verification files (not pages)
 # Files content editors never change. Their exact contents are recorded in the baseline.
 PROTECTED = ["CNAME", ".nojekyll", "robots.txt", "google26c41c8f333b9c16.html", "83294c464466bd134804d9caf303ce32.txt",
              "assets/js/forms.js", "assets/js/particles.js", "assets/js/main.js", "assets/js/method.js", "assets/js/pages.js",
@@ -58,7 +59,7 @@ class Page(HTMLParser):
         if self._in_ld: self._ld += d
 
 def pages():
-    return sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f not in SKIP_PAGES)
+    return sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f not in SKIP_PAGES and not VERIFY_FILE.match(f))
 
 def parse(f):
     p = Page(); p.feed(open(os.path.join(ROOT, f), encoding="utf-8").read()); return p
