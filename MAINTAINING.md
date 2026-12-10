@@ -7,11 +7,12 @@ Claude are in `CLAUDE.md`; read both before changing anything.
 
 | What | Owner | Notes |
 |---|---|---|
-| Website code (this repository) | McCord Creative Concepts, LLC (GitHub organization) | Maintainer: DYAD Marketects (Vincent King, GitHub `dyadmarketects`) |
-| Domain `lumanta.co` and DNS | McCord Creative Concepts, LLC (GoDaddy) | Auto renew and domain lock on |
-| Hosting | GitHub Pages (free), from this repository's `main` branch | HTTPS certificate is automatic |
-| Form backend: Apps Script web app "Lumanta Website Forms" and its Google Sheet | Company Google account (see "Forms"; built under `dyadmarketects@gmail.com`) | Emails `julie@lumanta.co` and `dyadmarketects@gmail.com` on each submission |
-| Google Search Console | Company Google account | Verification file is in the site root |
+| Website code (this repository) | McCord Creative Concepts, LLC: GitHub organization **Lumanta-Official** (`github.com/Lumanta-Official/lumanta-website`, moved from `dyadmarketects` on Dec 10, 2026) | Maintainer: DYAD Marketects (Vincent King, GitHub `dyadmarketects`), org member with Admin on the repository. The repository stays public (GitHub Pages on a free organization needs it) |
+| Domain `lumanta.co` and DNS | McCord Creative Concepts, LLC (GoDaddy, Julie's account) | Auto renew and domain lock on. Vince has delegate access; edits need a one-time code sent to the account email. `www` CNAME points to `lumanta-official.github.io` |
+| Hosting | GitHub Pages (free), from this repository's `main` branch | HTTPS certificate is automatic. Org domain verification TXT record `_github-pages-challenge-Lumanta-Official` (keep it) |
+| Form backend: Apps Script web app "Lumanta Website Forms" and its Google Sheet "Lumanta Website Signups" | Still in `dyadmarketects@gmail.com` (see "Forms") | Move to a company Google account later. Emails `julie@lumanta.co` and `dyadmarketects@gmail.com` on each submission |
+| Google Search Console | Julie's Google account: URL-prefix property `https://lumanta.co/` (verified with `google5f8e121c19a03a39.html`); Vince's older property (verified with `google26c41c8f333b9c16.html`) | Keep both verification files in the site root. An unfinished Domain property for lumanta.co is in Julie's account (optional DNS TXT verification) |
+| Email (`@lumanta.co`) | Microsoft 365 from GoDaddy | Its DNS records (MX, SPF, DMARC, autodiscover and others) must never be changed when editing website records |
 
 Update this table whenever an owner or account changes.
 
@@ -96,6 +97,6 @@ Moving the backend to a new Google account:
 
 - `sitemap.xml` lists the indexable pages with honest `<lastmod>` dates. `robots.txt` allows everything.
 - `llms.txt` is the plain language summary for AI systems. Keep it factual and current.
-- Google Search Console is verified with `google26c41c8f333b9c16.html`; IndexNow (Bing) with
+- Google Search Console is verified with `google5f8e121c19a03a39.html` (Julie's property) and `google26c41c8f333b9c16.html` (Vince's); IndexNow (Bing) with
   `83294c464466bd134804d9caf303ce32.txt` and `.github/workflows/indexnow.yml`. Keep these files.
 - After publishing a new page, request indexing in Google Search Console (this can't be automated).
