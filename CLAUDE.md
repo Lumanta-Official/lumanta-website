@@ -54,7 +54,7 @@ Ask Vince first (these need design and code work):
   These carry the founding member list. Wording around a form can change; the form itself can't.
 - **Vendor files** in `assets/js/vendor/` (GSAP, ScrollTrigger, Lenis, ALTCHA). Never update or replace them.
 - **Ownership and verification files** in the root: `CNAME` (the lumanta.co domain), `google26c41c8f333b9c16.html`
-  (Google Search Console), `83294c464466bd134804d9caf303ce32.txt` (IndexNow key), `.nojekyll`, `robots.txt`.
+  and any other `google<code>.html` file (Google Search Console), `83294c464466bd134804d9caf303ce32.txt` (IndexNow key), `.nojekyll`, `robots.txt`.
 - **`404.html` stays `noindex`.** `donate.html` is a noindex redirect stub; leave it.
 
 ## Brand
