@@ -837,6 +837,7 @@ html.is-leaving body { visibility: hidden; }
 .join__form { flex-direction: column; align-items: stretch; gap: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
 .join__row { display: flex; width: 100%; padding: 6px; border-radius: 999px; background: #fff; box-shadow: 0 20px 40px -24px rgba(34, 36, 58, .35); }
 .join__row input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 22px; font: 400 16px/1 var(--body); color: var(--ink); outline: none; }
+.join__row input[aria-invalid="true"] { border-radius: 999px; }
 .join__row:focus-within { box-shadow: 0 20px 40px -24px rgba(34, 36, 58, .35), 0 0 0 2px var(--lumen); }
 .join__row button { padding: 16px 28px; border-radius: 999px; background: var(--ink); color: var(--off); font: 500 14px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; transition: background .3s; }
 .join__row button:hover { background: var(--glow); }
@@ -954,7 +955,7 @@ altcha-widget .altcha { -webkit-backdrop-filter: blur(10px); backdrop-filter: bl
 /* ---------- Form feedback (staging: audit P0-04 / P1-21) ---------- */
 .form-error { margin: 14px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.5; color: #8a1538; background: #fff0f3; box-shadow: inset 0 0 0 1px #f6c4d0; }
 form[aria-busy="true"] [type="submit"] { opacity: .75; cursor: progress; }
-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #c2265a !important; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #c2265a !important; }
 /* store badges are "coming soon" labels, not buttons (audit P1-04) */
 .store--soon { cursor: default; }
 .store--soon:hover { transform: none; }
