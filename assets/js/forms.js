@@ -7,7 +7,7 @@
   "use strict";
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxEFYuXYRnJvk-o7pWuV3jrwgD4Bk1t1-gJ0sv88O3uE3C05vx7B4qtT2Tn39FAqzdRfg/exec";
   var FORMS = { joinForm: "founding", msgForm: "support" };
-  var MAX = { name: 120, email: 254, message: 4000 };   // same limits as the script, so nothing is cut off silently
+  var MAX = { name: 120, first_name: 60, last_name: 60, email: 254, message: 4000 };   // same limits as the script, so nothing is cut off silently
   var STRINGS = JSON.stringify({
     label: "I'm not a robot", verified: "Verified. Thank you.", verifying: "Checking...", waitAlert: "Checking... please wait.",
     error: "That didn't work. Please check the box again.", expired: "That expired. Please check the box again.",
@@ -69,6 +69,9 @@
         try { human.verify(); } catch (err) { human.removeEventListener("statechange", done); note(f, "Please check the box to confirm you're not a robot."); }
         return;
       }
+      // founding member form: first and last name are required (spaces alone don't count)
+      var fn0 = f.elements.first_name, ln0 = f.elements.last_name;
+      if (fn0 && ln0 && (!fn0.value.trim() || !ln0.value.trim())) { e.preventDefault(); e.stopImmediatePropagation(); clearError(); fail("names"); return; }
       // same rule as the server: an address needs a dot in its domain (saves a round trip for "name@host")
       var em0 = f.elements.email;
       if (em0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em0.value.trim())) { e.preventDefault(); e.stopImmediatePropagation(); clearError(); fail("email"); return; }
@@ -78,6 +81,8 @@
       clearError();
       var data = new URLSearchParams(new FormData(f));
       data.set("form", FORMS[id]);
+      // first and last name also go as one "name" value, so the Sheet keeps a full name column too
+      if (fn0 && ln0) { data.set("first_name", fn0.value.trim()); data.set("last_name", ln0.value.trim()); data.set("name", (fn0.value.trim() + " " + ln0.value.trim()).trim()); }
       data.set("page", location.pathname);   // the path only: never the query string or #fragment
       setBusy(true);
       var ctl = window.AbortController ? new AbortController() : null;
@@ -96,7 +101,7 @@
     }
     function clearError() {
       var old = document.getElementById(id + "Error"); if (old) old.remove();
-      var em = f.elements.email; if (em) { em.removeAttribute("aria-invalid"); em.removeAttribute("aria-describedby"); }
+      ["email", "first_name", "last_name"].forEach(function (k) { var el = f.elements[k]; if (el) { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); } });
     }
     function succeed() {
       var show = function () { f.hidden = true; if (thanks) { thanks.hidden = false; thanks.classList.add("rv", "in"); thanks.setAttribute("tabindex", "-1"); thanks.focus({ preventScroll: true }); } };
@@ -109,7 +114,8 @@
       if (human && typeof human.reset === "function") human.reset();
       var n = document.createElement("p");
       n.id = id + "Error"; n.className = "form-error"; n.setAttribute("role", "alert");
-      n.textContent = code === "email" ? "That email address doesn't look right. Please check it and try again."
+      n.textContent = code === "names" ? "Please add your first and last name."
+        : code === "email" ? "That email address doesn't look right. Please check it and try again."
         : code === "human" ? "Please check the \u201cI'm not a robot\u201d box again, then resend."
         : code === "offline" ? "You seem to be offline. Please check your connection and try again."
         : code === "busy" ? "We're getting a lot of sign-ups right now. Please try again in a minute."
@@ -117,6 +123,7 @@
       f.insertAdjacentElement("afterend", n);
       var em = f.elements.email;
       if (code === "email" && em) { em.setAttribute("aria-invalid", "true"); em.setAttribute("aria-describedby", n.id); em.focus(); }
+      if (code === "names") { var fe = f.elements.first_name, le = f.elements.last_name, miss = fe && !fe.value.trim() ? fe : le; if (miss) { miss.setAttribute("aria-invalid", "true"); miss.focus(); } }
     }
   });
 })();
