@@ -8,6 +8,9 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxEFYuXYRnJvk-o7pWuV3jrwgD4Bk1t1-gJ0sv88O3uE3C05vx7B4qtT2Tn39FAqzdRfg/exec";
   var FORMS = { joinForm: "founding", msgForm: "support" };
   var MAX = { name: 120, first_name: 60, last_name: 60, email: 254, message: 4000 };   // same limits as the script, so nothing is cut off silently
+  // how each required field is named in the "please fill in" message
+  var LABELS = { first_name: "first name", last_name: "last name", email: "email address", name: "name", message: "message" };
+  var EMAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;   // same rule as the server: an address needs a dot in its domain
   var STRINGS = JSON.stringify({
     label: "I'm not a robot", verified: "Verified. Thank you.", verifying: "Checking...", waitAlert: "Checking... please wait.",
     error: "That didn't work. Please check the box again.", expired: "That expired. Please check the box again.",
@@ -52,10 +55,23 @@
     f.appendChild(trap);
     Object.keys(MAX).forEach(function (n) { var el = f.elements[n]; if (el && el.maxLength < 0) el.maxLength = MAX[n]; });
     if (human) human.addEventListener("statechange", function (ev) { if (ev.detail && ev.detail.state === "verified") note(f, ""); });
+    // our own friendly messages replace the browser's bubbles (without JavaScript, the browser's "required" check still applies)
+    f.noValidate = true;
+    var required = Array.prototype.filter.call(f.elements, function (el) { return el.required && el.name; });
+    // as soon as a flagged field is fixed, unflag it, and clear the message once nothing is left to fix
+    required.forEach(function (el) {
+      el.addEventListener("input", function () {
+        if (el.getAttribute("aria-invalid") !== "true" || !fieldOk(el)) return;
+        el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby");
+        if (!f.querySelector('[aria-invalid="true"]')) { var old = document.getElementById(id + "Error"); if (old) old.remove(); }
+      });
+    });
 
     // Runs before main.js / pages.js (this file loads first): if the box isn't checked yet, check it now and send once it's done
     f.addEventListener("submit", function (e) {
       if (!ENDPOINT) return;
+      // every required field filled in (spaces alone don't count) and the email looks like an email, before anything else
+      if (!checkFields()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (human && typeof human.getState === "function" && human.getState() !== "verified") {
         e.preventDefault(); e.stopImmediatePropagation();
         if (human.getState() === "verifying") return;
@@ -69,12 +85,7 @@
         try { human.verify(); } catch (err) { human.removeEventListener("statechange", done); note(f, "Please check the box to confirm you're not a robot."); }
         return;
       }
-      // founding member form: first and last name are required (spaces alone don't count)
       var fn0 = f.elements.first_name, ln0 = f.elements.last_name;
-      if (fn0 && ln0 && (!fn0.value.trim() || !ln0.value.trim())) { e.preventDefault(); e.stopImmediatePropagation(); clearError(); fail("names"); return; }
-      // same rule as the server: an address needs a dot in its domain (saves a round trip for "name@host")
-      var em0 = f.elements.email;
-      if (em0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em0.value.trim())) { e.preventDefault(); e.stopImmediatePropagation(); clearError(); fail("email"); return; }
       // From here this file owns the whole submission: the thank-you only appears once the server confirms the save
       e.preventDefault(); e.stopImmediatePropagation();
       if (busy) return;                                     // ignore double clicks and repeated Enter
@@ -101,7 +112,37 @@
     }
     function clearError() {
       var old = document.getElementById(id + "Error"); if (old) old.remove();
-      ["email", "first_name", "last_name"].forEach(function (k) { var el = f.elements[k]; if (el) { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); } });
+      required.forEach(function (el) { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
+    }
+    function fieldOk(el) {
+      var v = el.value.trim();
+      return v !== "" && (el.name !== "email" || EMAIL_OK.test(v));
+    }
+    // Says which fields still need filling in (or that the email needs fixing), flags them and moves focus to the first one.
+    // Unlike fail(), this keeps the "I'm not a robot" check as it is: nothing was sent.
+    function checkFields() {
+      var empty = required.filter(function (el) { return !el.value.trim(); });
+      var em = f.elements.email, badEmail = em && em.value.trim() && !EMAIL_OK.test(em.value.trim());
+      if (!empty.length && !badEmail) return true;
+      clearError();
+      var text;
+      if (empty.length) {
+        var names = empty.map(function (el) { return LABELS[el.name] || "details"; });
+        var list = names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+        text = "Please fill in your " + list + ".";
+        if (badEmail) text += " Also, please check your email address: it should look like name@example.com.";
+      } else {
+        text = "Please enter a valid email address, like name@example.com.";
+      }
+      var bad = empty.slice(); if (badEmail) bad.push(em);
+      var n = document.createElement("p");
+      n.id = id + "Error"; n.className = "form-error"; n.setAttribute("role", "alert"); n.textContent = text;
+      f.insertAdjacentElement("afterend", n);
+      bad.forEach(function (el) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", n.id); });
+      // focus the first flagged field in the order the form shows them
+      var first = required.filter(function (el) { return bad.indexOf(el) >= 0; })[0];
+      if (first) first.focus();
+      return false;
     }
     function succeed() {
       var show = function () { f.hidden = true; if (thanks) { thanks.hidden = false; thanks.classList.add("rv", "in"); thanks.setAttribute("tabindex", "-1"); thanks.focus({ preventScroll: true }); } };
@@ -114,8 +155,7 @@
       if (human && typeof human.reset === "function") human.reset();
       var n = document.createElement("p");
       n.id = id + "Error"; n.className = "form-error"; n.setAttribute("role", "alert");
-      n.textContent = code === "names" ? "Please add your first and last name."
-        : code === "email" ? "That email address doesn't look right. Please check it and try again."
+      n.textContent = code === "email" ? "Please enter a valid email address, like name@example.com."
         : code === "human" ? "Please check the \u201cI'm not a robot\u201d box again, then resend."
         : code === "offline" ? "You seem to be offline. Please check your connection and try again."
         : code === "busy" ? "We're getting a lot of sign-ups right now. Please try again in a minute."
@@ -123,7 +163,6 @@
       f.insertAdjacentElement("afterend", n);
       var em = f.elements.email;
       if (code === "email" && em) { em.setAttribute("aria-invalid", "true"); em.setAttribute("aria-describedby", n.id); em.focus(); }
-      if (code === "names") { var fe = f.elements.first_name, le = f.elements.last_name, miss = fe && !fe.value.trim() ? fe : le; if (miss) { miss.setAttribute("aria-invalid", "true"); miss.focus(); } }
     }
   });
 })();
