@@ -12,6 +12,7 @@ Claude are in `CLAUDE.md`; read both before changing anything.
 | Hosting | GitHub Pages (free), from this repository's `main` branch | HTTPS certificate is automatic. Org domain verification TXT record `_github-pages-challenge-Lumanta-Official` (keep it) |
 | Form backend: Apps Script web app "Lumanta Website Forms" and its Google Sheet "Lumanta Website Signups" | Still in `dyadmarketects@gmail.com` (see "Forms") | Move to a company Google account later. Emails `julie@lumanta.co` and `dyadmarketects@gmail.com` on each submission |
 | Google Search Console | Julie's Google account: URL-prefix property `https://lumanta.co/` (verified with `google5f8e121c19a03a39.html`); Vince's older property (verified with `google26c41c8f333b9c16.html`) | Keep both verification files in the site root. An unfinished Domain property for lumanta.co is in Julie's account (optional DNS TXT verification) |
+| Google Analytics 4 | Property "Lumanta", web stream `https://lumanta.co`, Measurement ID `G-6S8NC1W17B`, in the DYAD Marketects Analytics account (`dyadmarketects@gmail.com`) | Loads only after a visitor taps Accept on the cookie notice (`assets/js/cookies.js`, `GA_ID`). Add Julie as an Administrator, or move the property to a company account, when she wants her own access |
 | Email (`@lumanta.co`) | Microsoft 365 from GoDaddy | Its DNS records (MX, SPF, DMARC, autodiscover and others) must never be changed when editing website records |
 
 Update this table whenever an owner or account changes.

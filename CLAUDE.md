@@ -108,9 +108,10 @@ Browsers keep CSS and JS for a long time, so pages load them with a version, for
 
 ## Privacy and the cookie banner
 
-`assets/js/cookies.js` shows the cookie notice. The site sets no tracking cookies; keep it that way unless the
-Privacy Policy and banner are updated together (ask Vince). Form submissions go to the company's Apps Script
-and Google Sheet only.
+`assets/js/cookies.js` shows the cookie notice. Google Analytics 4 (`G-6S8NC1W17B`) is the only optional
+tracking: it loads only after a visitor taps Accept, and Essential only keeps it off and clears its cookies.
+Don't add any other tracking, and keep the Privacy Policy and banner in step with what the site does (ask Vince).
+Form submissions go to the company's Apps Script and Google Sheet only; never send form contents to analytics.
 
 ## Where things are
 
